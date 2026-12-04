@@ -1,0 +1,68 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Four Arts Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#171e26;--card:#262d3b;--p:#ff2e88;--o:#ff9a1f;--y:#ffd21e;--c:#14c8d4;--v:#7b4dff;--grad:linear-gradient(90deg,var(--o),var(--p),var(--v),var(--c))}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font:400 16px/1.6 Poppins,system-ui,sans-serif;overflow-x:hidden}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:6px;padding:10px;background:var(--bg);border-bottom:3px solid;border-image:var(--grad) 1}
+nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;padding:4px 10px;border-radius:99px}nav a:hover{background:var(--card);color:var(--y)}
+header{position:relative;text-align:center;padding:24px 16px 48px}header img{width:min(520px,100%);-webkit-mask-image:radial-gradient(closest-side,#000 80%,transparent 135%);mask-image:radial-gradient(closest-side,#000 80%,transparent 135%);animation:entra 1s both}
+header i{position:absolute;width:14px;height:14px;border-radius:50%;animation:boia 5s ease-in-out infinite}
+h2{font:700 2.6rem Caveat,cursive;margin:0 0 18px;text-align:center}h2:after{content:"";display:block;width:120px;height:5px;border-radius:9px;margin:auto;background:var(--grad)}
+section{max-width:1040px;margin:auto;padding:40px 16px}.centro{text-align:center}
+.b{display:inline-block;border:0;border-radius:99px;padding:12px 24px;font:600 1rem Poppins,sans-serif;color:#fff;background:linear-gradient(90deg,var(--p),var(--v));cursor:pointer;text-decoration:none;transition:transform .2s}.b:hover{transform:scale(1.07)}
+#filtros{text-align:center;margin-bottom:18px}#filtros button{border:2px solid var(--c);background:none;color:#fff;border-radius:99px;padding:6px 18px;margin:4px;font:600 .95rem Poppins,sans-serif;cursor:pointer}#filtros .on{background:var(--c);color:#06232a}
+#grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+article{--k:var(--p);background:var(--card);border-radius:22px;padding:10px 10px 18px;text-align:center;border-top:5px solid var(--k);transition:transform .25s,box-shadow .25s}
+article:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 14px 34px -12px var(--k)}
+article:nth-child(4n+2){--k:var(--o)}article:nth-child(4n+3){--k:var(--c)}article:nth-child(4n){--k:var(--v)}
+.fotos{position:relative}.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;scrollbar-width:none}
+.trilho img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}
+.seta{position:absolute;top:calc(50% - 18px);width:36px;height:36px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:20px;cursor:pointer}.ant{left:8px}.prox{right:8px}
+.conta{position:absolute;right:8px;bottom:8px;background:#000a;border-radius:99px;padding:0 10px;font-size:.8rem}
+h3{margin:12px 0 4px;font-size:1.05rem}article p{margin:0 8px 12px;color:#c9d0dd;font-size:.9rem}
+form{display:grid;gap:12px;max-width:480px;margin:auto;background:var(--card);padding:20px;border-radius:22px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:2px solid transparent;font:1rem Poppins,sans-serif}input:focus,select:focus{border-color:var(--p);outline:0}
+details{max-width:640px;margin:0 auto 10px;background:var(--card);border-radius:14px;padding:14px;border-left:5px solid var(--y)}summary{cursor:pointer;font-weight:600}
+#pix textarea{max-width:480px;font-size:.8rem}footer{text-align:center;padding:30px 16px 100px;border-top:3px solid;border-image:var(--grad) 1}footer a{color:var(--c)}
+#zap{position:fixed;right:16px;bottom:16px;z-index:6;box-shadow:0 6px 20px #0008;background:#1faa53}
+dialog{border:0;padding:0;background:none;max-width:95vw}dialog img{max-width:95vw;max-height:90vh;border-radius:14px}dialog::backdrop{background:#000d}
+.ver{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}.ver.ok{opacity:1;transform:none}
+@keyframes boia{50%{transform:translateY(-22px)}}@keyframes entra{from{opacity:0;transform:scale(.8)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<nav><a href="#produtos">Produtos</a><a href="#pedido">Pedido</a><a href="#dicas">Dicas</a><a href="#pix">Pix</a></nav>
+<header><i style="left:8%;top:12%;background:var(--p)"></i><i style="right:10%;top:20%;background:var(--y);animation-delay:1s"></i><i style="left:15%;bottom:12%;background:var(--c);animation-delay:2s"></i><i style="right:18%;bottom:8%;background:var(--o);animation-delay:3s"></i>
+<img src="img/logo.jpg" alt="Four Arts Studio"><br><a class="b" href="#produtos">Conheça nossas criações</a></header>
+<section id="produtos" class="ver"><h2>Nossas criações</h2><div id="filtros"></div><div id="grade"></div></section>
+<section id="pedido" class="ver"><h2>Monte seu pedido</h2><form id="form"><label>Produto<select id="prod"></select></label><label>Tema ou cores<input id="tema" placeholder="Ex.: sereia, lilás"></label><label>Nome para personalizar<input id="nome"></label><label>Quantidade<input id="qtd" type="number" min="1" value="1" required></label><label>Para quando?<input id="data" type="date"></label><button class="b">Enviar pelo WhatsApp</button></form></section>
+<section id="dicas" class="ver"><h2>Dicas</h2><div id="listaDicas"></div></section>
+<section id="pix" class="ver centro"><h2>Pagamento por Pix</h2><p>THIAGO DE SOUZA MOLTER · CNPJ 64.693.051/0001-29</p><textarea id="code" rows="4" readonly></textarea><br><button class="b" id="copiar">Copiar código Pix</button></section>
+<footer><a id="insta">Instagram</a></footer>
+<a class="b" id="zap">WhatsApp</a><dialog id="zoom"><img alt=""></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const el=(tag,props={},...f)=>{const e=Object.assign(document.createElement(tag),props);e.append(...f);return e};
+let D;
+function link(){const d=$('#data').value.split('-').reverse().join('/');return 'https://wa.me/'+D.whats+'?text='+encodeURIComponent(['Olá! Quero fazer um pedido:','Produto: '+$('#prod').value,'Tema/cores: '+$('#tema').value,'Nome: '+$('#nome').value,'Quantidade: '+$('#qtd').value,'Para quando: '+d].join('\n'))}
+function card(p){
+ const t=el('div',{className:'trilho'},...p.fotos.map(src=>el('img',{src,alt:p.nome,onclick(){$('#zoom img').src=src;$('#zoom').showModal()}})));
+ const f=el('div',{className:'fotos'},t);
+ if(p.fotos.length>1){const c=el('span',{className:'conta'},'1/'+p.fotos.length);
+  const vai=n=>t.scrollBy({left:n*t.clientWidth,behavior:'smooth'});
+  t.onscroll=()=>c.textContent=Math.round(t.scrollLeft/t.clientWidth)+1+'/'+p.fotos.length;
+  f.append(el('button',{className:'seta ant',ariaLabel:'Foto anterior',onclick:()=>vai(-1)},'‹'),el('button',{className:'seta prox',ariaLabel:'Próxima foto',onclick:()=>vai(1)},'›'),c)}
+ const a=el('article',{},f,el('h3',{},p.nome),el('p',{},p.desc),el('button',{className:'b',onclick(){$('#prod').value=p.nome;$('#pedido').scrollIntoView()}},'Quero este'));
+ a.dataset.c=p.cat;return a}
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;
+ $('#grade').append(...d.produtos.map(card));
+ const cats=['Todos',...new Set(d.produtos.map(p=>p.cat))];
+ $('#filtros').append(...cats.map((c,i)=>el('button',{className:i?'':'on',onclick(){for(const b of $('#filtros').children)b.classList.toggle('on',b===this);for(const a of $('#grade').children)a.hidden=c!=='Todos'&&a.dataset.c!==c}},c)));
+ $('#prod').append(...[...d.produtos.map(p=>p.nome),'Topo de bolo','Calendários e brindes','Outra ideia'].map(n=>el('option',{},n)));
+ $('#listaDicas').append(...d.dicas.map(x=>el('details',{},el('summary',{},x.t),el('p',{},x.x))));
+ $('#code').value=d.pix;$('#insta').href='https://instagram.com/'+d.instagram;$('#insta').textContent='@'+d.instagram;$('#zap').href='https://wa.me/'+d.whats;
+}).catch(()=>$('#grade').textContent='Não foi possível carregar os produtos.');
+$('#form').onsubmit=e=>{e.preventDefault();location.href=link()};
+$('#zoom').onclick=()=>$('#zoom').close();
+$('#copiar').onclick=async()=>{const t=$('#code');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.select();ok=document.execCommand('copy')}$('#copiar').textContent=ok?'Copiado!':'Selecione o código e copie'};
+const o=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&x.target.classList.add('ok')),{threshold:.05});document.querySelectorAll('.ver').forEach(s=>o.observe(s));
+</script></body></html>

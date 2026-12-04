@@ -1,0 +1,64 @@
+{
+ "whats": "5524993150820",
+ "instagram": "fourartsstudio",
+ "pix": "00020126360014br.gov.bcb.pix0114646930510001295204000053039865802BR5922THIAGO DE SOUZA MOLTER6009TRES RIOS62070503***6304CE13",
+ "produtos": [
+  {
+   "nome": "Globo de Natal com foto",
+   "cat": "Natal",
+   "desc": "Sua lembrança dentro do globo, com laço e base decorada.",
+   "fotos": [
+    "img/globos.jpg"
+   ]
+  },
+  {
+   "nome": "Caixas de Natal",
+   "cat": "Natal",
+   "desc": "Três estampas para presentear.",
+   "fotos": [
+    "img/caixas-bombom.jpg",
+    "img/caixas-bombom-2.jpg"
+   ]
+  },
+  {
+   "nome": "Árvore de Natal com chocolates",
+   "cat": "Natal",
+   "desc": "Enfeite de mesa para adoçar a ceia.",
+   "fotos": [
+    "img/arvore.jpg"
+   ]
+  },
+  {
+   "nome": "Letras decoradas com cartão",
+   "cat": "Natal",
+   "desc": "A inicial de quem você ama, com cartão de Natal.",
+   "fotos": [
+    "img/letras.jpg"
+   ]
+  },
+  {
+   "nome": "Kit festa Sereia",
+   "cat": "Festas",
+   "desc": "Caixas personalizadas no tema da festa.",
+   "fotos": [
+    "img/sereia-cauda.jpg",
+    "img/sereia-leite.jpg",
+    "img/sereia-maleta.jpg"
+   ]
+  }
+ ],
+ "dicas": [
+  {
+   "t": "Quando fazer o pedido?",
+   "x": "Assim que a data estiver definida. Em épocas como o Natal, a agenda enche mais rápido."
+  },
+  {
+   "t": "Como escolher a foto para o enfeite?",
+   "x": "Prefira a foto original, nítida e bem iluminada, com os rostos próximos. Evite capturas de tela."
+  },
+  {
+   "t": "Como combinar a mesa da festa?",
+   "x": "Escolha um tema e duas ou três cores, e repita nas caixinhas, no topo de bolo e nos enfeites."
+  }
+ ]
+}

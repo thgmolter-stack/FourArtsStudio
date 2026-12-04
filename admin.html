@@ -1,0 +1,42 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Painel Four Arts</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;max-width:680px;padding:16px;background:#171e26;color:#fff;font:16px/1.5 system-ui,sans-serif}
+input,textarea{width:100%;padding:10px;border:0;border-radius:8px;margin:4px 0 10px;font:inherit}.box{background:#262d3b;border-radius:14px;padding:14px;margin-bottom:14px}
+button{border:0;border-radius:99px;padding:10px 16px;margin:3px;font:600 .95rem system-ui;background:#14c8d4;color:#06232a;cursor:pointer}.x{background:#ff2e88;color:#fff}
+.mini{display:inline-block;text-align:center;margin:4px}.mini img{display:block;width:90px;height:90px;object-fit:cover;border-radius:8px}
+#salvar{position:sticky;bottom:12px;width:100%;background:#ffd21e;padding:16px}#msg{color:#ffd21e;font-weight:600}</style></head><body>
+<h1>Painel Four Arts</h1><p id="msg" role="status"></p>
+<form id="login" class="box"><label>Usuário/repositório<input id="repo" value="thgmolter-stack/FourArtsStudio" required></label><label>Token do GitHub<input id="token" type="password" required autocomplete="off"></label><button>Entrar</button></form>
+<div id="painel" hidden><div id="contato" class="box"></div><h2>Produtos</h2><div id="produtos"></div><button id="novoP">+ Produto</button><h2>Dicas</h2><div id="dicas"></div><button id="novaD">+ Dica</button><button id="salvar">Salvar e publicar</button></div>
+<script>
+const $=s=>document.querySelector(s);
+const el=(tag,props={},...f)=>{const e=Object.assign(document.createElement(tag),props);e.append(...f);return e};
+let D,sha,repo,token,sujo=false;const novas={};
+const msg=t=>$('#msg').textContent=t;
+async function api(path,opt={}){const r=await fetch(`https://api.github.com/repos/${repo}/contents/${path}`,{cache:'no-store',...opt,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});if(!r.ok)throw Error(r.status);return r.json()}
+const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const enc=s=>{let o='';for(const b of new TextEncoder().encode(s))o+=String.fromCharCode(b);return btoa(o)};
+function campo(rotulo,obj,k,area){const i=el(area?'textarea':'input',{value:obj[k]||'',oninput(){obj[k]=this.value;sujo=true}});return el('label',{},rotulo,i)}
+function botao(t,fn,cls=''){return el('button',{type:'button',className:cls,onclick(){fn();sujo=true;desenha()}},t)}
+const move=(l,i,n)=>{const j=i+n;if(j>=0&&j<l.length)[l[i],l[j]]=[l[j],l[i]]};
+const ordem=(l,i,nome)=>[botao('↑',()=>move(l,i,-1)),botao('↓',()=>move(l,i,1)),botao('Excluir',()=>{if(confirm('Excluir '+nome+'?'))l.splice(i,1)},'x')];
+async function reduz(file){const b=await createImageBitmap(file),k=Math.min(1,900/Math.max(b.width,b.height)),c=el('canvas',{width:b.width*k,height:b.height*k});c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}
+function desenha(){
+ $('#contato').replaceChildren(campo('WhatsApp (55 + DDD + número)',D,'whats'),campo('Instagram (sem @)',D,'instagram'));
+ $('#produtos').replaceChildren(...D.produtos.map((p,i)=>el('div',{className:'box'},campo('Nome',p,'nome'),campo('Categoria (fotos do mesmo item ficam no mesmo produto)',p,'cat'),campo('Descrição',p,'desc',true),
+  ...p.fotos.map((f,j)=>el('span',{className:'mini'},el('img',{src:novas[f]||window.enviadas?.[f]||f,alt:'foto'}),botao('✕',()=>p.fotos.splice(j,1),'x'))),
+  el('label',{},'Adicionar fotos',el('input',{type:'file',accept:'image/*',multiple:true,async onchange(){try{for(const f of this.files){const n=`img/${Date.now()}-${Math.random().toString(36).slice(2,6)}.jpg`;novas[n]=await reduz(f);p.fotos.push(n)}sujo=true;desenha()}catch(e){msg('Não consegui abrir essa foto. Use JPG ou PNG.')}}})),
+  ...ordem(D.produtos,i,p.nome))));
+ $('#dicas').replaceChildren(...D.dicas.map((d,i)=>el('div',{className:'box'},campo('Título',d,'t'),campo('Texto',d,'x',true),...ordem(D.dicas,i,d.t))));
+}
+$('#login').onsubmit=async e=>{e.preventDefault();repo=$('#repo').value.trim();token=$('#token').value.trim();msg('Entrando...');
+ try{const r=await api('data.json');sha=r.sha;D=JSON.parse(dec(r.content));$('#login').hidden=true;$('#painel').hidden=false;msg('');desenha()}catch(e){msg('Não entrou (erro '+e.message+'). Confira o repositório e o token.')}};
+$('#novoP').onclick=()=>{D.produtos.push({nome:'Novo produto',cat:'Natal',desc:'',fotos:[]});sujo=true;desenha()};
+$('#novaD').onclick=()=>{D.dicas.push({t:'Nova dica',x:''});sujo=true;desenha()};
+$('#salvar').onclick=async()=>{if(D.produtos.some(p=>!p.nome.trim()||!p.fotos.length))return msg('Todo produto precisa de nome e pelo menos uma foto.');
+ $('#salvar').disabled=true;$('#painel').inert=true;
+ try{for(const n of new Set(D.produtos.flatMap(p=>p.fotos))){if(!novas[n])continue;msg('Enviando foto...');await api(n,{method:'PUT',body:JSON.stringify({message:'Foto pelo painel [skip netlify]',content:novas[n].split(',')[1]})});const img=await (await fetch(novas[n])).blob();novas[n]=URL.createObjectURL(img);(window.enviadas||={})[n]=novas[n];delete novas[n]}
+  const r=await api('data.json',{method:'PUT',body:JSON.stringify({message:'Atualização pelo painel',sha,content:enc(JSON.stringify(D,null,1))})});sha=r.content.sha;sujo=false;msg('Salvo! O site atualiza em alguns minutos.')}
+ catch(e){msg('Não salvou (erro '+e.message+'). '+(e.message==='409'?'Recarregue o painel e refaça a alteração.':'Confira a permissão do token e tente de novo.'))}
+ $('#salvar').disabled=false;$('#painel').inert=false;scrollTo(0,0)};
+onbeforeunload=e=>{if(sujo)e.preventDefault()};
+</script></body></html>
